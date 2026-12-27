@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AÑO INOLVIDABLE ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>Recuerdos con mi Esposa posa posa</h1>
+        <p>31 recuerdos inolvidables ❤️</p>
+    </header>
+
+    <main>
+
+        <!-- CALENDARIO ORIGINAL -->
+        <section>
+            <h2 class="titulo-seccion">Nuestro calendario 💚</h2>
+            <section class="album" id="album"></section>
+        </section>
+
+        <!-- ÁLBUM COMPARTIDO -->
+        <section class="recuerdos-compartidos">
+
+            <h2>Nuestros nuevos recuerdos 💚</h2>
+            <p>Un lugar para guardar todo lo bonito que seguimos viviendo.</p>
+
+            <!-- INICIO DE SESIÓN -->
+            <div class="login-box" id="login-box">
+                <h3>Entrar a nuestro álbum</h3>
+
+                <form id="form-login">
+
+                    <input
+                        type="email"
+                        id="correo-login"
+                        placeholder="Tu correo electrónico"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="clave-login"
+                        placeholder="Tu contraseña"
+                        required
+                    >
+
+                    <button type="submit">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <p id="estado-login"></p>
+            </div>
+
+            <!-- PANEL DE USUARIO -->
+            <div id="panel-usuario" hidden>
+
+                <p>
+                    Sesión iniciada:
+                    <strong id="correo-usuario"></strong>
+                </p>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn-secundario"
+                >
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+            <!-- FORMULARIO PARA FOTOS Y NOTAS -->
+            <div
+                class="formulario-recuerdo"
+                id="formulario-recuerdo"
+                hidden
+            >
+
+                <h3>Agregar un recuerdo ❤️</h3>
+
+                <label for="foto-nueva">
+                    Selecciona una fotografía
+                </label>
+
+                <input
+                    type="file"
+                    id="foto-nueva"
+                    accept="image/*"
+                >
+
+                <textarea
+                    id="descripcion-nueva"
+                    placeholder="Escribe la historia detrás de esta foto..."
+                    rows="4"
+                ></textarea>
+
+                <button id="btn-subir" type="button">
+                    Guardar recuerdo 💚
+                </button>
+
+                <p id="estado-subida"></p>
+
+            </div>
+
+            <!-- GALERÍA COMPARTIDA -->
+            <h3 class="titulo-galeria">
+                Nuestra galería compartida
+            </h3>
+
+            <div
+                id="galeria-compartida"
+                class="galeria-compartida"
+            >
+                <p>Inicia sesión para ver nuestros nuevos recuerdos.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- VENTANA DE RECUERDOS -->
+    <div class="modal" id="modal">
+
+        <div class="modal-contenido" id="modal-contenido">
+
+            <!-- CARA FRONTAL -->
+            <div class="cara-modal cara-frontal">
+
+                <button
+                    class="cerrar-modal"
+                    id="cerrar-modal"
+                    type="button"
+                >
+                    ×
+                </button>
+
+                <img
+                    id="imagen-modal"
+                    src=""
+                    alt="Nuestro recuerdo"
+                >
+
+                <h3 id="titulo-modal"></h3>
+
+                <button id="btn-girar" type="button">
+                    Ver dedicatoria ❤️
+                </button>
+
+            </div>
+
+            <!-- CARA TRASERA -->
+            <div class="cara-modal cara-trasera">
+
+                <button
+                    class="cerrar-modal"
+                    id="cerrar-modal-2"
+                    type="button"
+                >
+                    ×
+                </button>
+
+                <h3>Nuestro recuerdo ❤️</h3>
+
+                <p id="mensaje-modal"></p>
+
+                <button id="btn-volver" type="button">
+                    Volver a la foto
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPRODUCTOR DE MÚSICA -->
+    <div class="reproductor-musica">
+
+        <audio
+            id="musica-fondo"
+            loop
+            preload="auto"
+        >
+            <source
+                src="./audio/musica.mp3"
+                type="audio/mpeg"
+            >
+            Tu navegador no puede reproducir este audio.
+        </audio>
+
+        <button id="btn-musica" type="button">
+            ▶ Reproducir música ❤️
+        </button>
+
+    </div>
+
+    <!-- BIBLIOTECA DE SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT DEL PROYECTO -->
+    <script src="script.js"></script>
+
+</body>
+</html>
