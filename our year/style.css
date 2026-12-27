@@ -1,0 +1,531 @@
+
+/* =================================
+   1. ESTILO GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F7F5EA;
+    font-family: Georgia, serif;
+    color: #174B3A;
+    padding: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =================================
+   2. ENCABEZADO
+================================= */
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: #174B3A;
+    color: white;
+    border: 2px solid #C9AD72;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+    color: #E8E8D9;
+}
+
+/* =================================
+   3. CALENDARIO DE 31 DÍAS
+================================= */
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #174B3A;
+}
+
+.album {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.album .dia {
+    background: #DCE7DA;
+    border: 2px solid #8FAE91;
+    color: #174B3A;
+    min-height: 115px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s;
+    font-family: Georgia, serif;
+}
+
+.album .dia:nth-child(even) {
+    background: #285568;
+    border-color: #C9AD72;
+    color: white;
+}
+
+.album .dia:hover {
+    background: #A9C5A8;
+    transform: translateY(-4px);
+}
+
+.album .dia:nth-child(even):hover {
+    background: #174B3A;
+}
+
+.album .dia span {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.album .dia small {
+    margin-top: 7px;
+}
+
+/* =================================
+   4. VENTANA DE RECUERDOS
+================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(15, 35, 27, 0.82);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.activo {
+    display: flex;
+}
+
+.modal-contenido {
+    width: 100%;
+    max-width: 360px;
+    min-height: 480px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.modal-contenido.girada {
+    transform: rotateY(180deg);
+}
+
+.cara-modal {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: #F7F5EA;
+    border: 2px solid #C9AD72;
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.cara-modal.cara-trasera {
+    transform: rotateY(180deg);
+    background: #DCE7DA;
+}
+
+.cara-modal img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.cara-modal h3 {
+    margin-bottom: 15px;
+    color: #174B3A;
+}
+
+.cara-modal p {
+    line-height: 1.7;
+    color: #285568;
+}
+
+.cara-modal button:not(.cerrar-modal) {
+    background: #285568;
+    color: white;
+    border: 1px solid #C9AD72;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.cara-modal button:not(.cerrar-modal):hover {
+    background: #174B3A;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 8px;
+    right: 13px;
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #174B3A;
+    z-index: 5;
+}
+
+/* =================================
+   5. ÁLBUM COMPARTIDO
+================================= */
+
+.recuerdos-compartidos {
+    max-width: 1000px;
+    margin: 60px auto 30px;
+    padding: 35px 20px;
+    background: #E7EEE3;
+    border: 2px solid #8FAE91;
+    border-radius: 20px;
+    text-align: center;
+    color: #285568;
+}
+
+.recuerdos-compartidos h2 {
+    color: #174B3A;
+    margin-bottom: 12px;
+}
+
+.recuerdos-compartidos > p {
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* =================================
+   6. INICIO DE SESIÓN
+================================= */
+
+.login-box {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 22px;
+    background: #F7F5EA;
+    border: 1px solid #8FAE91;
+    border-radius: 15px;
+}
+
+.login-box h3 {
+    margin-bottom: 15px;
+    color: #174B3A;
+}
+
+.login-box input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #8FAE91;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    background: #FFFFFF;
+    color: #174B3A;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    background: #285568;
+    color: white;
+    border: 1px solid #C9AD72;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.login-box button:hover {
+    background: #174B3A;
+}
+
+/* =================================
+   7. PANEL DE USUARIO
+================================= */
+
+#panel-usuario {
+    margin: 20px auto;
+}
+
+#panel-usuario .btn-secundario {
+    background: #A9C5C8;
+    color: #174B3A;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* =================================
+   8. FORMULARIO PARA AGREGAR RECUERDOS
+================================= */
+
+.formulario-recuerdo {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #F7F5EA;
+    border: 2px solid #8FAE91;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(23, 75, 58, 0.08);
+    text-align: left;
+}
+
+.formulario-recuerdo h3 {
+    text-align: center;
+    color: #174B3A;
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.formulario-recuerdo label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #285568;
+}
+
+.formulario-recuerdo input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px dashed #8FAE91;
+    border-radius: 10px;
+    background: #E7EEE3;
+    color: #174B3A;
+}
+
+.formulario-recuerdo textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #8FAE91;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    background: #FFFFFF;
+    color: #174B3A;
+    resize: vertical;
+}
+
+.formulario-recuerdo input:focus,
+.formulario-recuerdo textarea:focus,
+.login-box input:focus {
+    outline: 2px solid #285568;
+    border-color: #285568;
+}
+
+.formulario-recuerdo button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #285568;
+    color: white;
+    border: 1px solid #C9AD72;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.formulario-recuerdo button:hover {
+    background: #174B3A;
+}
+
+.formulario-recuerdo button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* =================================
+   9. MENSAJES DE ESTADO
+================================= */
+
+#estado-login,
+#estado-subida {
+    margin-top: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* =================================
+   10. GALERÍA EN CUADRÍCULA
+================================= */
+
+.titulo-galeria {
+    color: #174B3A;
+    margin: 35px 0 22px;
+    text-align: center;
+}
+
+.galeria-compartida {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    text-align: left;
+    align-items: start;
+}
+
+.recuerdo-card {
+    background: #F7F5EA;
+    border: 1px solid #8FAE91;
+    border-radius: 16px;
+    padding: 12px;
+    overflow: hidden;
+    color: #174B3A;
+    box-shadow: 0 4px 12px rgba(23, 75, 58, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.recuerdo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(23, 75, 58, 0.14);
+}
+
+.recuerdo-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 11px;
+}
+
+.recuerdo-card p {
+    margin-top: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.recuerdo-card small {
+    display: block;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #DCE7DA;
+    color: #527A68;
+    font-size: 12px;
+}
+
+/* =================================
+   11. REPRODUCTOR DE MÚSICA
+================================= */
+
+.reproductor-musica {
+    text-align: center;
+    margin: 30px auto;
+}
+
+#btn-musica {
+    background: #285568;
+    color: white;
+    border: 1px solid #C9AD72;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btn-musica:hover {
+    background: #174B3A;
+    transform: scale(1.05);
+}
+
+/* =================================
+   12. ADAPTACIÓN A CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 28px 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .album {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+    }
+
+    .album .dia {
+        min-height: 90px;
+    }
+
+    .recuerdos-compartidos {
+        padding: 22px 12px;
+        margin-top: 40px;
+    }
+
+    .formulario-recuerdo {
+        padding: 18px 14px;
+    }
+
+    .galeria-compartida {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .recuerdo-card {
+        padding: 8px;
+    }
+
+    .recuerdo-card img {
+        height: 160px;
+    }
+
+    .recuerdo-card p {
+        font-size: 13px;
+    }
+
+    .modal-contenido {
+        max-width: 340px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .galeria-compartida {
+        grid-template-columns: 1fr;
+    }
+
+}
