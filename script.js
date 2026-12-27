@@ -51,13 +51,13 @@ const mensajeModal = document.getElementById("mensaje-modal");
 function abrirRecuerdo(dia) {
     const extension = dia <= 10 ? "jpg" : "jpeg";
 
-    imagenModal.src = `fotos/Foto${dia}.${extension}`;
-    imagenModal.alt = `Foto del recuerdo ${dia}`;
-
     imagenModal.onerror = () => {
+        console.error(`No se encontró: Fotos/foto${dia}.${extension}`);
         imagenModal.alt = "No se encontró la fotografía";
-        console.error(`No se encontró fotos/Foto${dia}.${extension}`);
     };
+
+    imagenModal.src = `Fotos/foto${dia}.${extension}`;
+    imagenModal.alt = `Foto del recuerdo ${dia}`;
 
     tituloModal.textContent = `Día ${dia}`;
     mensajeModal.textContent = mensajes[dia - 1];
@@ -456,6 +456,8 @@ async function cargarGaleria() {
         galeria.appendChild(tarjeta);
     }
 }
+
+
 // ======================================
 // 13. MÚSICA DE FONDO
 // ======================================
@@ -464,6 +466,7 @@ const musica = document.getElementById("musica-fondo");
 const botonMusica = document.getElementById("btn-musica");
 
 botonMusica?.addEventListener("click", async () => {
+    if (!musica) return;
 
     if (musica.paused) {
         try {
@@ -476,5 +479,6 @@ botonMusica?.addEventListener("click", async () => {
         musica.pause();
         botonMusica.textContent = "▶ Reproducir música ❤️";
     }
+});
 
 });
